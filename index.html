@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ashwini Food Cart – Daily Essentials & Fresh Food</title>
+  <style>
+    :root {
+      --primary: #0c831f;
+      --primary-dark: #096818;
+      --accent: #f8cb46;
+      --blue: #2874f0;
+      --danger: #e11d48;
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-alt: #f9fafb;
+      --text: #1c1c1c;
+      --muted: #666666;
+      --border: #e5e7eb;
+      --shadow: 0 4px 14px rgba(0,0,0,0.06);
+    }
+
+    body.dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #273549;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --shadow: 0 4px 14px rgba(0,0,0,0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 90px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    /* Announcement Strip */
+    .top-strip {
+      background: #111827;
+      color: #f8cb46;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-align: center;
+      padding: 6px 12px;
+    }
+
+    /* Sticky Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow);
+    }
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-logo {
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      line-height: 1.05;
+    }
+    .brand-logo span.yellow { color: #f5b400; }
+    .brand-logo span.green { color: var(--primary); }
+    .store-status {
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 2px;
+      color: var(--muted);
+    }
+    .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      display: inline-block;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 190px;
+      display: flex;
+      align-items: center;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+    }
+    .search-box input {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      width: 100%;
+      font-size: 0.92rem;
+      outline: none;
+      margin-left: 8px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .icon-btn {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .cart-header-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .cart-header-btn:hover { background: var(--primary-dark); }
+
+    /* Container */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(120deg, #0c831f 0%, #16a34a 60%, #f8cb46 140%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .hero h2 { font-size: 1.55rem; margin-bottom: 6px; }
+    .hero p { font-size: 0.92rem; opacity: 0.95; max-width: 580px; }
+    .hero-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-badge {
+      background: var(--accent);
+      color: #1c1c1c;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 8px 12px;
+      border-radius: 999px;
+    }
+
+    /* Trust / Info Strip */
+    .info-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+    }
+    .info-card span.icon { font-size: 1.4rem; }
+
+    /* Controls Bar: Categories + Sort */
+    .controls-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .categories::-webkit-scrollbar { display: none; }
+    .cat-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .cat-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .sort-select {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Product Grid */
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+    .discount-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 4px;
+      z-index: 2;
+    }
+    .wish-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      width: 30px; height: 30px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      font-size: 0.95rem;
+      z-index: 2;
+    }
+    .img-wrap {
+      width: 100%;
+      height: 135px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-alt);
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-size: 3.4rem;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+    }
+    .eta-pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.67rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .rating-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #d97706;
+    }
+    .card h3 {
+      font-size: 0.93rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 3px;
+      cursor: pointer;
+    }
+    .unit { font-size: 0.78rem; color: var(--muted); margin-bottom: 10px; }
+    .card-footer {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .price-box { display: flex; flex-direction: column; }
+    .price { font-size: 1rem; font-weight: 800; }
+    .mrp { font-size: 0.75rem; color: var(--muted); text-decoration: line-through; }
+
+    .add-btn {
+      background: #f0fdf4;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: 8px;
+      padding: 6px 15px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .stepper {
+      display: flex;
+      align-items: center;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+    .stepper button {
+      background: transparent;
+      color: #fff;
+      border: none;
+      padding: 6px 9px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .stepper span { padding: 0 3px; min-width: 18px; text-align: center; }
+
+    /* Footer */
+    footer {
+      margin-top: 36px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 28px 16px;
+    }
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    footer h4 { color: var(--text); margin-bottom: 8px; font-size: 0.95rem; }
+
+    /* Floating Bottom Cart Bar */
+    .floating-cart {
+      display: none;
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 520px;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(12,131,31,0.35);
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      z-index: 150;
+      font-weight: 700;
+    }
+    .floating-cart.show { display: flex; }
+
+    /* Modals & Drawers */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 200;
+      justify-content: flex-end;
+    }
+    .overlay.center { justify-content: center; align-items: center; padding: 16px; }
+    .overlay.open { display: flex; }
+
+    .drawer {
+      background: var(--bg);
+      width: 100%;
+      max-width: 420px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer-header {
+      background: var(--surface);
+      padding: 15px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 14px; }
+    .cart-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+    .cart-item:last-child { border-bottom: none; }
+    .promo-row { display: flex; gap: 8px; }
+    .input-field, .select-field {
+      width: 100%;
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      outline: none;
+      margin-bottom: 8px;
+    }
+    .apply-btn {
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      padding: 0 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      height: 36px;
+    }
+    .bill-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+    }
+    .bill-row.total {
+      font-size: 1.05rem;
+      font-weight: 800;
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+      margin-top: 8px;
+    }
+    .savings-note {
+      background: #e8f5e9;
+      color: #0c831f;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 8px;
+      border-radius: 8px;
+      margin-top: 8px;
+      text-align: center;
+    }
+    .drawer-footer {
+      background: var(--surface);
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+    }
+    .whatsapp-btn {
+      width: 100%;
+      background: #25D366;
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Quick View Modal */
+    .modal-box {
+      background: var(--surface);
+      border-radius: 16px;
+      max-width: 460px;
+      width: 100%;
+      padding: 20px;
+      position: relative;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+    }
+    .modal-icon {
+      font-size: 4rem;
+      text-align: center;
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 12px;
+    }
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 12px 0;
+      font-size: 0.82rem;
+    }
+    .detail-box {
+      background: var(--surface-alt);
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .cart-header-btn { display: none; }
+      .hero h2 { font-size: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-strip">
+    🎉 Use code <b>ASHWINI50</b> for ₹50 OFF on orders above ₹299 &nbsp;|&nbsp; Use <b>FIRST10</b> for 10% OFF!
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <div class="brand" onclick="resetStore()">
+        <div class="brand-logo"><span class="yellow">Ashwini</span> <span class="green">Food Cart</span></div>
+        <div class="store-status"><span class="dot"></span> Open Now • 10–15 min delivery</div>
+      </div>
+
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="search-input" placeholder='Search "dosa batter", "milk", "soap", "rice"...' oninput="renderProducts()" />
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn" onclick="toggleWishlist()" title="Saved Items">❤️ <span id="wish-count">0</span></button>
+        <button class="icon-btn" onclick="toggleTheme()" id="theme-btn" title="Dark Mode">🌙</button>
+        <button class="cart-header-btn" onclick="toggleCart()">🛒 <span id="header-cart-text">My Cart</span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Hero -->
+    <div class="hero">
+      <div>
+        <h2>Ashwini Food Cart – Fresh Daily Essentials</h2>
+        <p>Hot snacks, fresh farm produce, groceries, dairy, cleaning supplies & personal care delivered right to your doorstep.</p>
+      </div>
+      <div class="hero-badges">
+        <div class="hero-badge">FREE delivery above ₹299</div>
+        <div class="hero-badge">100% Fresh Guarantee</div>
+      </div>
+    </div>
+
+    <!-- Trust Info Strip -->
+    <div class="info-strip">
+      <div class="info-card"><span class="icon">⚡</span><div><strong>Express Delivery</strong><br><small>10–15 mins local drop</small></div></div>
+      <div class="info-card"><span class="icon">🥬</span><div><strong>Farm Fresh Quality</strong><br><small>Handpicked every morning</small></div></div>
+      <div class="info-card"><span class="icon">💳</span><div><strong>Easy Payments</strong><br><small>UPI, GPay, PhonePe & COD</small></div></div>
+      <div class="info-card"><span class="icon">🔄</span><div><strong>Easy Replacement</strong><br><small>No-questions-asked return</small></div></div>
+    </div>
+
+    <!-- Categories & Sorting -->
+    <div class="controls-bar">
+      <div class="categories" id="category-bar"></div>
+      <select class="sort-select" id="sort-select" onchange="renderProducts()">
+        <option value="default">Sort: Featured</option>
+        <option value="price-low">Price: Low to High</option>
+        <option value="price-high">Price: High to Low</option>
+        <option value="rating">Highest Rated</option>
+        <option value="discount">Biggest Discount</option>
+      </select>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="section-title">
+      <span id="section-heading">All Products</span>
+      <span id="item-count" style="font-size:0.85rem;color:var(--muted);font-weight:600;"></span>
+    </div>
+    <div class="grid" id="product-grid"></div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h4>Ashwini Food Cart</h4>
+        <p>Your trusted neighborhood store for fresh foods, groceries, and everyday household essentials.</p>
+      </div>
+      <div>
+        <h4>Store Hours</h4>
+        <p>Monday – Sunday: 6:30 AM – 10:30 PM</p>
+        <p>Express Delivery available all day.</p>
+      </div>
+      <div>
+        <h4>Support & Policies</h4>
+        <p>WhatsApp Ordering • Instant Confirmation</p>
+        <p>Easy 24-hour replacement for damaged items.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Mobile Cart Bar -->
+  <div class="floating-cart" id="floating-cart" onclick="toggleCart()">
+    <span id="float-summary">0 items | ₹0</span>
+    <span>View Cart &rarr;</span>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="overlay" id="cart-overlay" onclick="if(event.target===this) toggleCart()">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h3>🛒 My Cart</h3>
+        <button class="close-btn" onclick="toggleCart()">&times;</button>
+      </div>
+      <div class="drawer-body" id="drawer-body"></div>
+      <div class="drawer-footer">
+        <select id="delivery-slot" class="select-field">
+          <option value="Instant (10–15 mins)">⚡ Instant Delivery (10–15 mins)</option>
+          <option value="Morning (7 AM – 10 AM)">🌅 Morning Slot (7 AM – 10 AM)</option>
+          <option value="Afternoon (12 PM – 3 PM)">☀️ Afternoon Slot (12 PM – 3 PM)</option>
+          <option value="Evening (5 PM – 8 PM)">🌆 Evening Slot (5 PM – 8 PM)</option>
+        </select>
+        <select id="payment-mode" class="select-field">
+          <option value="UPI (GPay / PhonePe / Paytm)">💳 UPI (GPay / PhonePe / Paytm)</option>
+          <option value="Cash on Delivery (COD)">💵 Cash on Delivery (COD)</option>
+          <option value="Card on Delivery">🪪 Card on Delivery</option>
+        </select>
+        <input type="text" id="cust-name" class="input-field" placeholder="Full Name" />
+        <input type="text" id="cust-phone" class="input-field" placeholder="Mobile Number" />
+        <input type="text" id="cust-address" class="input-field" placeholder="Delivery Address & Landmark" />
+        <button class="whatsapp-btn" onclick="placeWhatsAppOrder()">Confirm &amp; Order on WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Drawer -->
+  <div class="overlay" id="wish-overlay" onclick="if(event.target===this) toggleWishlist()">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h3>❤️ Saved Items</h3>
+        <button class="close-btn" onclick="toggleWishlist()">&times;</button>
+      </div>
+      <div class="drawer-body" id="wish-body"></div>
+    </div>
+  </div>
+
+  <!-- Product Quick-View Modal -->
+  <div class="overlay center" id="quick-overlay" onclick="if(event.target===this) closeQuickView()">
+    <div class="modal-box" id="quick-content"></div>
+  </div>
+
+  <script>
+    // =====================================================
+    // 1. UPDATE YOUR WHATSAPP NUMBER HERE (91 + 10 digits)
+    // =====================================================
+    const WHATSAPP_NUMBER = "919876543210";
+
+    // =====================================================
+    // 2. EDIT YOUR PRODUCTS HERE
+    // =====================================================
+    const products = [
+      { id: 1, name: "Fresh Idli / Dosa Batter", category: "Fresh Food", unit: "1 kg", price: 65, mrp: 80, rating: 4.9, shelf: "3 Days", origin: "Made Fresh Daily", desc: "Stone-ground rice and urad dal batter, naturally fermented for soft idlis and crispy dosas.", icon: "🥞" },
+      { id: 2, name: "Fresh Toned Milk", category: "Dairy", unit: "500 ml", price: 27, mrp: 29, rating: 4.8, shelf: "2 Days", origin: "Local Dairy", desc: "Pasteurized fresh toned milk ideal for tea, coffee, curd, and daily use.", icon: "🥛" },
+      { id: 3, name: "Farm Fresh Eggs", category: "Dairy", unit: "6 pcs", price: 48, mrp: 55, rating: 4.7, shelf: "10 Days", origin: "Free-Range Farm", desc: "Protein-rich farm fresh white eggs, quality checked and packed safely.", icon: "🥚" },
+      { id: 4, name: "Organic Toor Dal", category: "Groceries", unit: "1 kg", price: 165, mrp: 195, rating: 4.6, shelf: "6 Months", origin: "Karnataka Farms", desc: "Unpolished, naturally sweet toor dal that cooks quickly and tastes authentic.", icon: "🫘" },
+      { id: 5, name: "Sunflower Cooking Oil", category: "Groceries", unit: "1 L", price: 142, mrp: 170, rating: 4.5, shelf: "9 Months", origin: "Refined Pure", desc: "Light, heart-friendly cooking oil enriched with Vitamin A & D.", icon: "🫗" },
+      { id: 6, name: "Premium Basmati Rice", category: "Groceries", unit: "1 kg", price: 118, mrp: 145, rating: 4.8, shelf: "12 Months", origin: "Aged Grains", desc: "Extra-long aromatic grains perfect for biryani, pulao, and daily meals.", icon: "🍚" },
+      { id: 7, name: "Fresh Tomatoes", category: "Vegetables", unit: "500 g", price: 24, mrp: 35, rating: 4.6, shelf: "4 Days", origin: "Direct Farm", desc: "Juicy, ripe red tomatoes handpicked fresh every morning.", icon: "🍅" },
+      { id: 8, name: "Red Onions", category: "Vegetables", unit: "1 kg", price: 38, mrp: 50, rating: 4.5, shelf: "15 Days", origin: "Local Mandi", desc: "Crisp, flavorful red onions essential for everyday Indian cooking.", icon: "🧅" },
+      { id: 9, name: "Masala Mixture Snack", category: "Snacks", unit: "250 g", price: 65, mrp: 80, rating: 4.9, shelf: "45 Days", origin: "Ashwini Kitchen", desc: "Crunchy homemade-style spicy mixture with peanuts and curry leaves.", icon: "🥨" },
+      { id: 10, name: "Liquid Dishwash Gel", category: "Cleaning", unit: "500 ml", price: 105, mrp: 125, rating: 4.7, shelf: "24 Months", origin: "Lemon Fresh", desc: "Cuts tough grease easily and leaves utensils sparkling clean.", icon: "🧴" },
+      { id: 11, name: "Citrus Floor Cleaner", category: "Cleaning", unit: "1 L", price: 119, mrp: 150, rating: 4.6, shelf: "24 Months", origin: "Disinfectant", desc: "Kills 99.9% germs while leaving a refreshing citrus fragrance.", icon: "🧹" },
+      { id: 12, name: "Aloe Bath Soap (Pack of 4)", category: "Personal Care", unit: "4 x 100g", price: 148, mrp: 180, rating: 4.7, shelf: "24 Months", origin: "Herbal Care", desc: "Gentle moisturizing soap with natural aloe vera for daily freshness.", icon: "🧼" }
+    ];
+
+    const PROMOS = {
+      "ASHWINI50": { type: "flat", value: 50, minOrder: 299, label: "₹50 OFF applied" },
+      "FIRST10": { type: "pct", value: 10, minOrder: 100, label: "10% OFF applied" }
+    };
+
+    let cart = JSON.parse(localStorage.getItem("ashwini_cart") || "{}");
+    let wishlist = JSON.parse(localStorage.getItem("ashwini_wish") || "[]");
+    let activeCategory = "All";
+    let appliedPromo = null;
+
+    if (localStorage.getItem("ashwini_theme") === "dark") {
+      document.body.classList.add("dark");
+      document.getElementById("theme-btn").innerText = "☀️";
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      localStorage.setItem("ashwini_theme", isDark ? "dark" : "light");
+      document.getElementById("theme-btn").innerText = isDark ? "☀️" : "🌙";
+    }
+
+    function saveState() {
+      localStorage.setItem("ashwini_cart", JSON.stringify(cart));
+      localStorage.setItem("ashwini_wish", JSON.stringify(wishlist));
+    }
+
+    function renderCategories() {
+      const cats = ["All", ...new Set(products.map(p => p.category))];
+      document.getElementById("category-bar").innerHTML = cats.map(c =>
+        `<button class="cat-chip ${c === activeCategory ? 'active' : ''}" onclick="setCategory('${c}')">${c}</button>`
+      ).join("");
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      document.getElementById("section-heading").innerText = cat === "All" ? "All Products" : cat;
+      renderCategories();
+      renderProducts();
+    }
+
+    function resetStore() {
+      document.getElementById("search-input").value = "";
+      document.getElementById("sort-select").value = "default";
+      setCategory("All");
+    }
+
+    function toggleWishItem(id) {
+      if (wishlist.includes(id)) {
+        wishlist = wishlist.filter(w => w !== id);
+      } else {
+        wishlist.push(id);
+      }
+      saveState();
+      updateWishUI();
+      renderProducts();
+    }
+
+    function updateWishUI() {
+      document.getElementById("wish-count").innerText = wishlist.length;
+      const body = document.getElementById("wish-body");
+      if (wishlist.length === 0) {
+        body.innerHTML = `<p style="text-align:center;color:var(--muted);padding:30px;">No saved items yet. Tap ❤️ on any product!</p>`;
+        return;
+      }
+      body.innerHTML = wishlist.map(id => {
+        const p = products.find(item => item.id === id);
+        if (!p) return "";
+        return `
+          <div class="cart-card" style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <strong>${p.icon} ${p.name}</strong><br>
+              <small style="color:var(--muted);">${p.unit} • ₹${p.price}</small>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="add-btn" onclick="updateQty(${p.id},1)">+ Add</button>
+              <button class="icon-btn" onclick="toggleWishItem(${p.id})">✕</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderProducts() {
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      const sort = document.getElementById("sort-select").value;
+
+      let list = products.filter(p => {
+        const matchCat = activeCategory === "All" || p.category === activeCategory;
+        const matchQ = p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (sort === "price-low") list.sort((a, b) => a.price - b.price);
+      if (sort === "price-high") list.sort((a, b) => b.price - a.price);
+      if (sort === "rating") list.sort((a, b) => b.rating - a.rating);
+      if (sort === "discount") list.sort((a, b) => ((b.mrp - b.price) / b.mrp) - ((a.mrp - a.price) / a.mrp));
+
+      document.getElementById("item-count").innerText = `${list.length} products`;
+
+      const grid = document.getElementById("product-grid");
+      if (list.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--muted);">No items found for "${q}".</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => {
+        const qty = cart[p.id] || 0;
+        const off = p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
+        const liked = wishlist.includes(p.id);
+        return `
+          <div class="card">
+            ${off > 0 ? `<span class="discount-badge">${off}% OFF</span>` : ""}
+            <button class="wish-btn" onclick="toggleWishItem(${p.id})">${liked ? "❤️" : "🤍"}</button>
+            <div class="img-wrap" onclick="openQuickView(${p.id})">${p.icon}</div>
+            <div class="meta-row">
+              <span class="eta-pill">10 MINS</span>
+              <span class="rating-pill">★ ${p.rating}</span>
+            </div>
+            <h3 onclick="openQuickView(${p.id})">${p.name}</h3>
+            <p class="unit">${p.unit}</p>
+            <div class="card-footer">
+              <div class="price-box">
+                <span class="price">₹${p.price}</span>
+                ${p.mrp > p.price ? `<span class="mrp">₹${p.mrp}</span>` : ""}
+              </div>
+              ${qty === 0
+                ? `<button class="add-btn" onclick="updateQty(${p.id}, 1)">ADD</button>`
+                : `<div class="stepper">
+                     <button onclick="updateQty(${p.id}, -1)">−</button>
+                     <span>${qty}</span>
+                     <button onclick="updateQty(${p.id}, 1)">+</button>
+                   </div>`
+              }
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openQuickView(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById("quick-content").innerHTML = `
+        <button class="close-btn" style="position:absolute;top:10px;right:14px;" onclick="closeQuickView()">&times;</button>
+        <div class="modal-icon">${p.icon}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h3>${p.name}</h3>
+          <span class="rating-pill" style="font-size:0.9rem;">★ ${p.rating}</span>
+        </div>
+        <p style="font-size:0.85rem;color:var(--muted);margin-top:4px;">${p.category} • ${p.unit}</p>
+        <p style="font-size:0.9rem;margin-top:10px;line-height:1.45;">${p.desc}</p>
+        <div class="detail-grid">
+          <div class="detail-box"><strong>Shelf Life:</strong><br>${p.shelf}</div>
+          <div class="detail-box"><strong>Source:</strong><br>${p.origin}</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;">
+          <div>
+            <span style="font-size:1.3rem;font-weight:800;">₹${p.price}</span>
+            ${p.mrp > p.price ? `<span class="mrp" style="margin-left:6px;">₹${p.mrp}</span>` : ""}
+          </div>
+          <button class="cart-header-btn" onclick="updateQty(${p.id},1);closeQuickView();">Add to Cart</button>
+        </div>
+      `;
+      document.getElementById("quick-overlay").classList.add("open");
+    }
+
+    function closeQuickView() {
+      document.getElementById("quick-overlay").classList.remove("open");
+    }
+
+    function updateQty(id, delta) {
+      cart[id] = (cart[id] || 0) + delta;
+      if (cart[id] <= 0) delete cart[id];
+      saveState();
+      renderProducts();
+      updateCartUI();
+    }
+
+    function applyPromo() {
+      const code = document.getElementById("promo-input").value.trim().toUpperCase();
+      if (!PROMOS[code]) {
+        alert("Invalid code! Try ASHWINI50 or FIRST10.");
+        return;
+      }
+      const { itemTotal } = getCartTotals();
+      if (itemTotal < PROMOS[code].minOrder) {
+        alert(`Add items worth ₹${PROMOS[code].minOrder - itemTotal} more to use ${code}.`);
+        return;
+      }
+      appliedPromo = code;
+      updateCartUI();
+    }
+
+    function getCartTotals() {
+      let count = 0, itemTotal = 0, mrpTotal = 0;
+      const items = Object.entries(cart).map(([id, qty]) => {
+        const p = products.find(i => i.id === Number(id));
+        if (!p) return null;
+        count += qty;
+        itemTotal += p.price * qty;
+        mrpTotal += p.mrp * qty;
+        return { ...p, qty, sub: p.price * qty };
+      }).filter(Boolean);
+
+      let promoDiscount = 0;
+      if (appliedPromo && PROMOS[appliedPromo] && itemTotal >= PROMOS[appliedPromo].minOrder) {
+        const pr = PROMOS[appliedPromo];
+        promoDiscount = pr.type === "flat" ? pr.value : Math.round((itemTotal * pr.value) / 100);
+      } else {
+        appliedPromo = null;
+      }
+
+      const delivery = itemTotal === 0 || itemTotal >= 299 ? 0 : 25;
+      const grandTotal = Math.max(0, itemTotal - promoDiscount + delivery);
+      const totalSavings = (mrpTotal - itemTotal) + promoDiscount;
+
+      return { items, count, itemTotal, promoDiscount, delivery, grandTotal, totalSavings };
+    }
+
+    function updateCartUI() {
+      const { items, count, itemTotal, promoDiscount, delivery, grandTotal, totalSavings } = getCartTotals();
+
+      document.getElementById("header-cart-text").innerText = count > 0 ? `${count} • ₹${grandTotal}` : "My Cart";
+
+      const floatBar = document.getElementById("floating-cart");
+      if (count > 0) {
+        floatBar.classList.add("show");
+        document.getElementById("float-summary").innerText = `${count} item${count > 1 ? "s" : ""} | ₹${grandTotal}`;
+      } else {
+        floatBar.classList.remove("show");
+      }
+
+      const body = document.getElementById("drawer-body");
+      if (count === 0) {
+        body.innerHTML = `<div style="text-align:center;padding:40px;color:var(--muted);">🛒<br><br><strong>Your cart is empty</strong><br>Add fresh items from Ashwini Food Cart!</div>`;
+        return;
+      }
+
+      const itemsHtml = items.map(i => `
+        <div class="cart-item">
+          <div style="flex:1;">
+            <strong style="font-size:0.88rem;">${i.icon} ${i.name}</strong>
+            <div style="font-size:0.76rem;color:var(--muted);">${i.unit} • ₹${i.price} each</div>
+          </div>
+          <div class="stepper">
+            <button onclick="updateQty(${i.id}, -1)">−</button>
+            <span>${i.qty}</span>
+            <button onclick="updateQty(${i.id}, 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+
+      body.innerHTML = `
+        <div class="cart-card">${itemsHtml}</div>
+        <div class="cart-card">
+          <div class="promo-row">
+            <input type="text" id="promo-input" class="input-field" style="margin:0;" placeholder="Promo code (ASHWINI50 / FIRST10)" value="${appliedPromo || ''}" />
+            <button class="apply-btn" onclick="applyPromo()">Apply</button>
+          </div>
+        </div>
+        <div class="cart-card">
+          <div class="bill-row"><span>Item Total</span><span>₹${itemTotal}</span></div>
+          ${promoDiscount > 0 ? `<div class="bill-row" style="color:var(--primary);font-weight:700;"><span>Promo (${appliedPromo})</span><span>− ₹${promoDiscount}</span></div>` : ""}
+          <div class="bill-row"><span>Delivery Fee</span><span>${delivery === 0 ? '<strong style="color:#0c831f;">FREE</strong>' : '₹' + delivery}</span></div>
+          <div class="bill-row total"><span>Grand Total</span><span>₹${grandTotal}</span></div>
+          ${totalSavings > 0 ? `<div class="savings-note">🎉 Total Savings: ₹${totalSavings}</div>` : ""}
+        </div>
+      `;
+    }
+
+    function toggleCart() { document.getElementById("cart-overlay").classList.toggle("open"); }
+    function toggleWishlist() { document.getElementById("wish-overlay").classList.toggle("open"); }
+
+    function placeWhatsAppOrder() {
+      const { items, count, itemTotal, promoDiscount, delivery, grandTotal } = getCartTotals();
+      if (count === 0) {
+        alert("Please add items to your cart first.");
+        return;
+      }
+      const orderId = "AFC-" + Math.floor(100000 + Math.random() * 900000);
+      const name = document.getElementById("cust-name").value.trim() || "Customer";
+      const phone = document.getElementById("cust-phone").value.trim() || "Not provided";
+      const address = document.getElementById("cust-address").value.trim() || "Not provided";
+      const slot = document.getElementById("delivery-slot").value;
+      const pay = document.getElementById("payment-mode").value;
+
+      let msg = `*NEW ORDER – ASHWINI FOOD CART*\nOrder ID: ${orderId}\n\n`;
+      items.forEach(i => {
+        msg += `• ${i.name} (${i.unit}) × ${i.qty} = ₹${i.sub}\n`;
+      });
+      msg += `\nItem Total: ₹${itemTotal}`;
+      if (promoDiscount > 0) msg += `\nDiscount (${appliedPromo}): −₹${promoDiscount}`;
+      msg += `\nDelivery: ${delivery === 0 ? "FREE" : "₹" + delivery}`;
+      msg += `\n*Grand Total: ₹${grandTotal}*\n`;
+      msg += `\n*Slot:* ${slot}`;
+      msg += `\n*Payment:* ${pay}`;
+      msg += `\n*Name:* ${name}\n*Phone:* ${phone}\n*Address:* ${address}`;
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    // Initialize
+    renderCategories();
+    renderProducts();
+    updateWishUI();
+    updateCartUI();
+  </script>
+</body>
+</html>
